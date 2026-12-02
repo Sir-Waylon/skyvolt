@@ -7,6 +7,28 @@ def UL(items):return '<ul>'+''.join('<li>%s</li>'%i for i in items)+'</ul>'
 def D(title,inner,open_=True):return '<details class="acc"%s><summary>%s</summary><div class="accb">%s</div></details>'%(' open' if open_ else '',title,inner)
 ON='<span class="bd on">On the test</span>';SN='<span class="bd sn">States/Nationals only</span>';NO='<span class="bd no">Not tested</span>'
 
+
+import html as _h
+def QC(items,sid):
+    out=['<div class="qs" data-sid="%s"><p class="qsum" role="status" aria-live="polite">0 of %d correct</p>'%(sid,len(items))]
+    for i,it in enumerate(items):
+        if it[0]=='n':
+            _,q,a,tol,ex=it
+            out.append('<div class="qc" data-k="n" data-a="%s" data-t="%s" data-e="%s"><p><b>%d.</b> %s</p><label class="sr" for="%s-%d">Your answer</label><input id="%s-%d" type="text" inputmode="decimal" autocomplete="off" placeholder="number"> <button type="button" class="btn sm">Check</button><p class="fb" role="status" aria-live="polite"></p></div>'%(a,tol,_h.escape(ex,quote=True),i+1,q,sid,i,sid,i))
+        else:
+            _,q,opts,ex=it
+            b=''.join('<button type="button" class="opt"%s>%s</button>'%(' data-ok="1"' if j==0 else '',o) for j,o in enumerate(opts))
+            out.append('<div class="qc" data-k="m" data-e="%s"><p><b>%d.</b> %s</p><div class="opts">%s</div><p class="fb" role="status" aria-live="polite"></p></div>'%(_h.escape(ex,quote=True),i+1,q,b))
+    out.append('</div>');return ''.join(out)
+def QS(items):
+    r=[]
+    for it in items:
+        if it[0]=='n':r.append('<li>%s <i>Answer: %s.</i></li>'%(it[1],it[2]))
+        else:r.append('<li>%s <i>Answer: %s.</i></li>'%(it[1],it[2][0]))
+    return '<ol>'+''.join(r)+'</ol>'
+def CHK(cid,items):
+    return '<div class="cl" data-cid="%s"><p class="prog" role="status" aria-live="polite"></p><ul class="cll">%s</ul><button type="button" class="btn alt sm clr">Clear ticks</button></div>'%(cid,''.join('<li><label><input type="checkbox" data-i="%d"> <span>%s</span></label></li>'%(i,t) for i,t in enumerate(items)))
+
 # ---------------- CIRCUIT LAB B ----------------
 CL_RULES=UL([
  '<b>What it is:</b> a written test plus hands-on stations about electricity and electronics. Team of up to 2, about 50 minutes.',
@@ -128,6 +150,40 @@ HV_KNOW=T([
  ('Skirt and level','A cracked or wrinkled skirt changes the run, so check it before every run. Keep the craft level and the track swept (dry sweep only).')],('Topic','What to know'))
 HV_PLAN=UL(['Run 1: a safe, repeatable load and setting. Note the time against the Target Time.','Run 2: change ONE thing based on run 1 (load or delay), never two.','If run 1 was early, add delay or mass; if late, remove some.','Decide your nickel load before you step up, and remember that touching the vehicle early gives zero.'])
 HV_CHECK='<ol><li>Target Time 12 s. Your run takes 13.2 s. Time Score?</li><li>Ten 1.2 V cells in series. Total label voltage?</li><li>A relay holds from 8 V down to 2 V through 400 Ω with 250 µF. Hold time?</li></ol><p><b>Answers:</b> 1) 40 × (1 − 1.2/12) = 36. 2) 12.0 V. 3) 0.1 × ln 4 ≈ 0.139 s.</p>'
+
+CL_QC=[('n','6 Ω and 3 Ω are in parallel across 12 V. What is the total current (A)?',6,0.01,'Parallel: R = 18/9 = 2 Ω, so I = 12/2 = 6 A.'),
+('m','A NAND gate has both inputs at 1. What is the output?',['0','1','It depends on the supply','Undefined'],'NAND is AND followed by NOT: AND(1,1) = 1, NOT makes 0.'),
+('n','A 9 V supply, a 2 V LED and 20 mA. What series resistor (Ω)?',350,0.01,'R = (9 − 2)/0.02 = 350 Ω.'),
+('m','Charges +2 µC and +4 µC, 3 cm apart. The force is…',['repulsive','attractive','zero','different on each charge'],'Like charges repel. The two forces are equal and opposite.'),
+('n','Hands-on: a known 1000 Ω resistor in series with a mystery resistor. The meter reads 3 V across the known one and 9 V across both. Mystery resistor (Ω)?',2000,0.01,'Mystery voltage = 6 V, so R = 1000 × 6/3 = 2000 Ω.'),
+('m','Which single gate type can build every other gate?',['NAND','AND','XOR','OR'],'NAND (and NOR) are universal.'),
+('n','Add the binary numbers 1011 and 0110. Give the sum in decimal.',17,0,'11 + 6 = 17 (binary 10001).'),
+('m','To measure current with a multimeter, you connect it…',['in series, red lead in the A jack','in parallel across the part','across the battery on the volts setting','beside the wire'],'The current must flow through the meter, so break the circuit and insert it.'),
+('n','A 1200 W heater runs on 120 V. Current (A)?',10,0.01,'I = P/V = 1200/120 = 10 A. A 15 A breaker suits it.'),
+('m','Which expression equals NOT(A AND B)?',['(NOT A) OR (NOT B)','(NOT A) AND (NOT B)','A OR B','A XOR B'],'De Morgan: break the bar and change the operator.')]
+MET_QC=[('n','Radar shows 20 kt inbound next to 40 kt outbound. Rotational velocity (kt)?',30,0.01,'Vrot = (40 + 20)/2 = 30 kt.'),
+('m','A 140 mph tornado is rated…',['EF3','EF2','EF4','EF1'],'EF3 is 136–165 mph.'),
+('n','Thunder arrives 15 s after the flash. Distance (km)?',5,0.02,'3 seconds per km, so 15/3 = 5 km.'),
+('m','METAR wind 18025G35KT means…',['from the south at 25 kt, gusting 35','toward the south at 25 kt','from 25° at 180 kt','from the south at 35 kt, gusting 25'],'180° is south; 25 kt steady; G35 means gusts to 35 kt.'),
+('m','A small low-correlation-coefficient patch inside a hook echo most likely shows…',['debris lofted by a tornado','uniform heavy rain','clear air','a second storm'],'Mixed debris shapes lower the correlation coefficient.'),
+('n','A storm cell moved 30 km in 45 minutes. Speed (km/h)?',40,0.01,'30 ÷ 0.75 h = 40 km/h.'),
+('m','On infrared satellite imagery, bright white cloud tops mean…',['very cold, high, strong storm tops','clear sky','warm low cloud','fog'],'IR measures temperature: colder means higher.'),
+('m','At a Meteorology station, the binder rule is…',['nothing may be removed from the binder','you may take pages out','you may bring loose pages','binders are not allowed'],'Everything stays attached on the rings if the event uses stations.'),
+('n','A 52 kt gust is reported. Miles per hour (1 kt = 1.15 mph)?',59.8,0.02,'52 × 1.15 = 59.8 mph, above the 58 mph severe limit.'),
+('m','El Niño usually has what effect on the Atlantic hurricane season?',['more shear, fewer hurricanes','more hurricanes','no effect','only more waterspouts'],'Higher shear tears storms apart.')]
+HV_QC=[('n','Target Time 12 s. Your run takes 13.2 s. Time Score (out of 40)?',36,0.01,'40 × (1 − 1.2/12) = 36.'),
+('n','Ten 1.2 V cells in series. Total label voltage (V)?',12,0.01,'10 × 1.2 = 12.0 V, exactly the limit.'),
+('n','A relay holds from 8 V down to 2 V through 400 Ω with 250 µF. Hold time (s)?',0.139,0.02,'t = 0.1 × ln 4 ≈ 0.139 s.'),
+('m','Which part must break the timing beam first?',['the wooden dowel','the skirt','the fan guard','the battery'],'The dowel at least 20 cm high, within 3 cm of the front.'),
+('m','An incomplete run happens when…',['it stops for 3 s, or the dowel misses the finish within 2 × TT','you tell the supervisor it went wrong','it touches a rail once','the nickels are loose'],'You cannot declare a run incomplete yourself.'),
+('m','You touch the vehicle after launch before being told. What happens?',['the run counts with zero points','a 0.9 penalty only','nothing','you get a re-run'],'Interference gives DS, TS and MS of 0.'),
+('n','A fan draws 4 A for an 18 s run. Battery charge used (mAh)?',20,0.02,'4 × 18 = 72 C; 72 ÷ 3.6 = 20 mAh.'),
+('m','The optional ramp does what to your score?',['halves Distance Score and zeroes Mass Score','adds 10 points','does nothing','doubles Time Score'],'Use it only if you cannot clear the track without it.')]
+
+DAY_ALL=['Arrive for impound at 7:30 am; events start at 8:10 am.','Check your event times and rooms the moment you arrive.','Water, snacks and a warm layer.','Know your partner’s phone number and the meeting spot.']
+DAY_CL=['Pencils and two Class III calculators','Paper notes (loose pages are fine): formulas, truth tables, history cheat','Basic multimeter (only if the supervisor allows it)','Practise one mystery-resistor and one LED task the night before']
+DAY_MET=['One three-ring binder, everything on the rings','U.S. map with state names (required)','Tabs: observations, maps and METAR, ingredients, storms, hurricanes, winter, safety','Two Class II calculators and pencils']
+DAY_HV=['Hovercraft with batteries stored separately','Spare skirt, tape, spare parts, tools','Category B goggles','Notes you need, impounded with the vehicle (none can be added later)','Two Class III calculators','Plan for run 1 and run 2 written down']
 DAY=UL(['Impound opens 7:30 am, events start 8:10 am, awards about 5:00 pm. Check your event times the moment you arrive.',
  'Hovercraft: vehicle, spare skirt and tape, batteries (stored separately), tools, goggles, calculators, notes you need (nothing added after impound).',
  'Circuit Lab: pencils, two Class III calculators, paper notes (loose pages are fine), a basic multimeter if allowed.',
@@ -153,12 +209,13 @@ BODY='''<div class="wrap hc cc"><h1>Crash course: Circuit Lab, Meteorology, Hove
 <div class="ev3"><a class="evc c1" href="#circuit"><b>Circuit Lab</b><span>Written + hands-on. Notes on paper, any size.</span></a><a class="evc c2" href="#met"><b>Meteorology</b><span>Maps and data. One three-ring binder.</span></a><a class="evc c3" href="#hover"><b>Hovercraft</b><span>Impound. 8 minutes, two runs.</span></a></div>
 <nav class="toc" aria-label="On this page"><a href="#circuit">Circuit Lab</a><a href="#met">Meteorology</a><a href="#hover">Hovercraft</a><a href="#day">Saturday checklist</a></nav>
 <div class="note"><b>How to use it.</b> Read the simplified rules first, then the formula tables, then do the quick check. Badges: <span class="bd on">On the test</span> <span class="bd sn">States/Nationals only</span> <span class="bd no">Not tested</span>. Practise in the <a href="/app/">trainers</a>.</div>
-'''+_ev('c1','circuit','Circuit Lab B','Written test (50–75%) and hands-on stations (25–50%)',[D('Simplified rules',CL_RULES),D('What the written test covers',CL_TOPICS),D('Know cold (all on the test)',CL_KNOW),D('Hands-on stations: how to win them',CL_HANDS),D('Traps and a quick check','<h3>Traps</h3>'+CL_TRAPS+'<div class="quick"><h3>Quick check</h3>'+CL_CHECK+'</div>'),'<div class="note warn"><b>Capacitors and coils.</b> The 2027 rules leave out capacitance and inductance for Circuit Lab, so skip them for that event. They matter only inside your hovercraft (relay timing).</div>'])+_ev('c2','met','Meteorology B: severe weather and storms','Maps, data and images. Binder only.',[D('Simplified rules',MET_RULES),D('What is covered',MET_TOPICS),D('Know cold',MET_KNOW),D('Binder tabs to make',MET_BINDER,False),D('Traps and a quick check','<h3>Traps</h3>'+MET_TRAPS+'<div class="quick"><h3>Quick check</h3>'+MET_CHECK+'</div>')])+_ev('c3','hover','Hovercraft B','Built before the day. Impound required.',[D('Simplified rules',HV_RULES),D('The run: step by step',HV_RUN),D('Score and numbers',HV_KNOW),D('Run plan and a quick check','<h3>Run plan</h3>'+HV_PLAN+'<div class="quick"><h3>Quick check</h3>'+HV_CHECK+'</div>')])+'''<section id="day"><div class="evh"><div><h2>Saturday checklist</h2></div></div>'''+DAY+'''<p>This is a study aid, not an official rules document. Rules questions go to the event supervisor or the tournament director.</p></section></div>'''
+'''+_ev('c1','circuit','Circuit Lab B','Written test (50–75%) and hands-on stations (25–50%)',[D('Simplified rules',CL_RULES),D('What the written test covers',CL_TOPICS),D('Know cold (all on the test)',CL_KNOW),D('Hands-on stations: how to win them',CL_HANDS),D('Traps and a quick check','<h3>Traps</h3>'+CL_TRAPS+'<div class="quick"><h3>Quick check</h3><p>Type an answer or tap one. You see the explanation straight away.</p>'+QC(CL_QC,'cl')+'</div>'),'<div class="note warn"><b>Capacitors and coils.</b> The 2027 rules leave out capacitance and inductance for Circuit Lab, so skip them for that event. They matter only inside your hovercraft (relay timing).</div>'])+_ev('c2','met','Meteorology B: severe weather and storms','Maps, data and images. Binder only.',[D('Simplified rules',MET_RULES),D('What is covered',MET_TOPICS),D('Know cold',MET_KNOW),D('Binder tabs to make',MET_BINDER,False),D('Traps and a quick check','<h3>Traps</h3>'+MET_TRAPS+'<div class="quick"><h3>Quick check</h3>'+QC(MET_QC,'met')+'</div>')])+_ev('c3','hover','Hovercraft B','Built before the day. Impound required.',[D('Simplified rules',HV_RULES),D('The run: step by step',HV_RUN),D('Score and numbers',HV_KNOW),D('Run plan and a quick check','<h3>Run plan</h3>'+HV_PLAN+'<div class="quick"><h3>Quick check</h3>'+QC(HV_QC,'hv')+'</div>')])+'''<section id="day"><div class="evh"><div><h2>Saturday checklists</h2><p>Tick items as you pack. Ticks are saved on this device only.</p></div></div><h3>Everyone</h3>'''+CHK('all',DAY_ALL)+'''<h3>Circuit Lab bag</h3>'''+CHK('cl',DAY_CL)+'''<h3>Meteorology binder</h3>'''+CHK('met',DAY_MET)+'''<h3>Hovercraft box</h3>'''+CHK('hv',DAY_HV)+'''<p>This is a study aid, not an official rules document. Rules questions go to the event supervisor or the tournament director.</p></section></div>'''
 
 def _sheet(title,tag,parts):return '<article class="sheet"><h2>%s</h2><p class="tag">%s</p>%s</article>'%(title,tag,''.join(parts))
+BINDER_PLACEHOLDER=0
 BINDER='''<div class="wrap hc cc"><h1 class="noprint">Binder sheets</h1>
 <div class="actions noprint"><button class="btn" id="pr" type="button">Print these sheets</button><a class="btn alt" href="/guides/crash-course/binder.pdf">Download as PDF</a><a class="btn alt" href="/guides/crash-course/">Back to the crash course</a></div>
-<p class="noprint">Nine pages, one topic per page, with extra room on the left edge for a three-hole punch. Print on letter paper. Meteorology needs a three-ring binder with everything on the rings. Circuit Lab notes can be loose pages. Hovercraft notes must be impounded with the vehicle.</p>
+<p class="noprint">Ten pages, one topic per page, with extra room on the left edge for a three-hole punch. Print on letter paper. Meteorology needs a three-ring binder with everything on the rings. Circuit Lab notes can be loose pages. Hovercraft notes must be impounded with the vehicle.</p>
 '''+_sheet('Circuit Lab B: rules in brief','2027 Division B. Team of 2, about 50 minutes. Calculator: Class III.',[CL_RULES,'<h3>Written test topics</h3>',CL_TOPICS])\
 +_sheet('Circuit Lab B: formulas','Everything here is on the test (Kirchhoff is States/Nationals).',[CL_KNOW])\
 +_sheet('Circuit Lab B: hands-on stations','Likely tasks and how to do them.',[CL_HANDS,'<h3>Traps</h3>',CL_TRAPS])\
@@ -168,5 +225,34 @@ BINDER='''<div class="wrap hc cc"><h1 class="noprint">Binder sheets</h1>
 +_sheet('Meteorology B: know cold (2 of 2)','Storms, precipitation, winter, maps, safety.',[T(MET_ROWS[8:]),'<h3>Traps</h3>',MET_TRAPS])\
 +_sheet('Hovercraft B: rules in brief','2027 Division B. Team of 2, about 10 minutes, impound required.',[HV_RULES])\
 +_sheet('Hovercraft B: the run and the score','Eight minutes, two runs, no practice.',[HV_RUN,HV_KNOW,'<h3>Run plan</h3>',HV_PLAN])\
-+'</div>'
-JS='''document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('pr');if(b)b.addEventListener('click',function(){window.print()})});'''
++_sheet('Saturday checklists','Tick them off.',['<h3>Everyone</h3>',UL(['☐ '+x for x in DAY_ALL]),'<h3>Circuit Lab bag</h3>',UL(['☐ '+x for x in DAY_CL]),'<h3>Meteorology binder</h3>',UL(['☐ '+x for x in DAY_MET]),'<h3>Hovercraft box</h3>',UL(['☐ '+x for x in DAY_HV])])+'</div>'
+JS_PRINT='''document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('pr');if(b)b.addEventListener('click',function(){window.print()})});'''
+
+JS_CC='''(function(){
+function ok(el,good,msg){var f=el.querySelector('.fb');f.textContent=(good?'\u2714 Correct. ':'\u2716 Not quite. ')+msg;f.className='fb '+(good?'good':'bad');el.setAttribute('data-done',good?'1':'0');sum(el)}
+function sum(el){var q=el.closest('.qs');if(!q)return;var all=q.querySelectorAll('.qc'),g=0;for(var i=0;i<all.length;i++)if(all[i].getAttribute('data-done')==='1')g++;q.querySelector('.qsum').textContent=g+' of '+all.length+' correct'}
+function init(){
+var qcs=document.querySelectorAll('.qc');
+for(var i=0;i<qcs.length;i++)(function(el){
+ var e=el.getAttribute('data-e')||'';
+ if(el.getAttribute('data-k')==='n'){var inp=el.querySelector('input'),b=el.querySelector('button');
+  function go(){var v=parseFloat(String(inp.value).replace(',','.'));if(isNaN(v)){var f=el.querySelector('.fb');f.textContent='Type a number first.';f.className='fb';return}
+   var a=parseFloat(el.getAttribute('data-a')),t=parseFloat(el.getAttribute('data-t'));var good=Math.abs(v-a)<=Math.max(Math.abs(a)*t,1e-9);ok(el,good,e)}
+  b.addEventListener('click',go);inp.addEventListener('keydown',function(ev){if(ev.key==='Enter')go()})}
+ else{var box=el.querySelector('.opts'),bs=[].slice.call(box.children);for(var k=bs.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t2=bs[k];bs[k]=bs[j];bs[j]=t2}
+  bs.forEach(function(x){box.appendChild(x);x.addEventListener('click',function(){var good=x.hasAttribute('data-ok');bs.forEach(function(y){y.disabled=true;if(y.hasAttribute('data-ok'))y.classList.add('right')});if(!good)x.classList.add('wrong');ok(el,good,e)})})}
+})(qcs[i]);
+var cls=document.querySelectorAll('.cl');
+for(var c=0;c<cls.length;c++)(function(el){var id='cc-chk-'+el.getAttribute('data-cid'),boxes=el.querySelectorAll('input[type=checkbox]'),st={};
+ try{st=JSON.parse(localStorage.getItem(id)||'{}')}catch(x){st={}}
+ function prog(){var n=0;for(var i=0;i<boxes.length;i++)if(boxes[i].checked)n++;el.querySelector('.prog').textContent=n+' of '+boxes.length+' packed'+(n===boxes.length?' \u2714 All done':'')}
+ for(var i=0;i<boxes.length;i++)(function(b){b.checked=!!st[b.getAttribute('data-i')];b.addEventListener('change',function(){st[b.getAttribute('data-i')]=b.checked?1:0;try{localStorage.setItem(id,JSON.stringify(st))}catch(x){}prog()})})(boxes[i]);
+ el.querySelector('.clr').addEventListener('click',function(){for(var i=0;i<boxes.length;i++)boxes[i].checked=false;st={};try{localStorage.removeItem(id)}catch(x){}prog()});prog()})(cls[c]);
+var pr=document.getElementById('pr');if(pr)pr.addEventListener('click',function(){window.print()})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();'''
+JS=JS_CC
+CSS+='''.cc .qc{border-top:1px solid var(--line);padding:10px 0}.cc .qc:first-of-type{border-top:0}.cc .qc input[type=text]{padding:9px 12px;border:2px solid var(--line);border-radius:10px;font:inherit;width:9rem;background:var(--bg);color:var(--tx)}.cc .qc input:focus-visible,.cc .opt:focus-visible,.cc .cl input:focus-visible,.cc .btn:focus-visible{outline:3px solid var(--pri);outline-offset:2px}.cc .sr{position:absolute;left:-9999px}.cc .btn.sm{padding:7px 12px;font-size:.92rem}.cc .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.cc .opt{text-align:left;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}.cc .opt:hover:not(:disabled){border-color:var(--pri)}.cc .opt.right{border-color:#166534;background:rgba(22,101,52,.14)}.cc .opt.wrong{border-color:#991b1b;background:rgba(153,27,27,.14)}.cc .opt:disabled{cursor:default;color:var(--tx)}.cc .fb{margin:6px 0 0;font-weight:700;min-height:1.2em}.cc .fb.good{color:#166534}.cc .fb.bad{color:#991b1b}.cc .qsum{font-weight:800;color:var(--mut)}
+.cc .cl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px 12px;margin:8px 0}.cc .cll{list-style:none;padding:0;margin:6px 0 10px}.cc .cll li{padding:6px 0;border-top:1px solid var(--line)}.cc .cll li:first-child{border-top:0}.cc .cll label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.cc .cll input{width:22px;height:22px;margin-top:2px;flex:none}.cc .cl input:checked+span{text-decoration:line-through;color:var(--mut)}.cc .prog{font-weight:800;margin:8px 0 0}
+@media(prefers-color-scheme:dark){.cc .fb.good{color:#86efac}.cc .fb.bad{color:#fca5a5}}
+:root[data-theme=dark] .cc .fb.good{color:#86efac}:root[data-theme=dark] .cc .fb.bad{color:#fca5a5}
+'''
