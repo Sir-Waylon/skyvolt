@@ -2,7 +2,7 @@
 
 Counted from the first commit in the repository (80 commits, Nov 5 to Nov 25 2026). **Major** (first digit) = a new feature, new system or large content batch. **Minor** (second digit) = a fix, polish, small addition, docs or CI change. The version resets its second digit to 0 on every major.
 
-Totals up to 26.3: 26 major updates and 54 minor updates. Totals up to 33.0: 33 major and 57 minor (27.0, 28.0, 29.0, 30.0, 31.0, 32.0 and 33.0 are major; 30.1, 31.1 and 32.1 are minor).
+Totals up to 26.3: 26 major updates and 54 minor updates. Totals up to 33.1: 33 major and 58 minor (27.0, 28.0, 29.0, 30.0, 31.0, 32.0 and 33.0 are major; 30.1, 31.1, 32.1 and 33.1 are minor).
 
 How major and minor were decided, using the earlier table as precedent: the FIRST batch of a new kind of content or a new feature is major (8.0 added 144 questions; 30.0 added the first big proof set; 31.0 first expanded Voltaic and Stratus). Follow-up batches in the same area, metadata that students never see, fixes, docs and CI are minor (8.1 to 8.3, 18.1, 30.1, 31.1).
 
@@ -97,5 +97,6 @@ How major and minor were decided, using the earlier table as precedent: the FIRS
 | 32.0 | 2026-12-01 | major | Crash course page for the Mira Loma Invitational (Circuit Lab, Meteorology, Hovercraft) on Skyvolt |
 | 32.1 | 2026-12-02 | minor | Crash course rewritten from the 2027 rules (Circuit Lab scope corrected), simplified rules, redesigned page, printable binder sheets and PDF |
 | 33.0 | 2026-12-02 | major | Interactive crash course (self-checking quick checks, saved packing checklists), 104 new rules-based Voltaic and Stratus questions, Hovercraft-only labels on capacitor and coil banks |
+| 33.1 | 2026-12-02 | minor | Deep-dive brief for Circuit Lab and Meteorology (src/docs/BRIEF_DEEPDIVE.md) |
 
-Commits made before this numbering was agreed carry other labels (a few say "v21.1"); the table above is the official numbering. The next update is 34.0 (major) or 33.1 (minor).
+Commits made before this numbering was agreed carry other labels (a few say "v21.1"); the table above is the official numbering. The next update is 34.0 (major) or 33.2 (minor).
