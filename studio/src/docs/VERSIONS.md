@@ -100,3 +100,5 @@ How major and minor were decided, using the earlier table as precedent: the FIRS
 | 33.1 | 2026-12-02 | minor | Deep-dive brief for Circuit Lab and Meteorology (src/docs/BRIEF_DEEPDIVE.md) |
 
 Commits made before this numbering was agreed carry other labels (a few say "v21.1"); the table above is the official numbering. The next update is 34.0 (major) or 33.2 (minor).
+
+- **33.2 (minor):** crash course gains 'What a real past test asked' for Circuit Lab and Meteorology (from a past invitational's answer keys), with interactive quick checks.
