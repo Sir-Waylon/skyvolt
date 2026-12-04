@@ -103,3 +103,4 @@ Commits made before this numbering was agreed carry other labels (a few say "v21
 
 - **33.2 (minor):** crash course gains 'What a real past test asked' for Circuit Lab and Meteorology (from a past invitational's answer keys), with interactive quick checks.
 - **33.3 (minor):** Voltaic +26 and Stratus +26 questions on the topics of a real past invitational. Number answers: a visible 'Answer in <unit>' hint under every number box; the checker accepts unit words (ohms, amps, hours), the exact typed display unit, fractions and ×10^ forms. chkall bad 0 (circuit 1565, meteorology 584).
+- **34.0 (major):** Deep-dive printable sheets for Circuit Lab (8 pages) and Meteorology (6 pages) at /guides/crash-course/deep-dive/ with PDF.
