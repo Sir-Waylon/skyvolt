@@ -1,5 +1,5 @@
-const V='tr-b2bf665e-9c4100';
-const PRE=["./", "icon.svg", "manifest.webmanifest", "hub.css", "reg.js", "fonts/inter-400.woff", "fonts/inter-600.woff", "fonts/inter-700.woff", "fonts/interd-700.woff", "circuit/", "circuit/app.116b2441.js", "circuit/app.b2bf665e.css", "circuit/app.b2bf665e.theme.css", "meteorology/", "meteorology/app.6dd1c399.js", "meteorology/app.b2bf665e.css", "meteorology/app.b2bf665e.theme.css"];
+const V='tr-5f5e97f7-fba352';
+const PRE=["./", "icon.svg", "manifest.webmanifest", "hub.css", "reg.js", "fonts/inter-400.woff", "fonts/inter-600.woff", "fonts/inter-700.woff", "fonts/interd-700.woff", "circuit/", "circuit/app.5cb99ae6.js", "circuit/app.5f5e97f7.css", "circuit/app.5f5e97f7.theme.css", "meteorology/", "meteorology/app.d074e767.js", "meteorology/app.5f5e97f7.css", "meteorology/app.5f5e97f7.theme.css"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin||new URL(r.url).pathname.startsWith('/api/'))return;

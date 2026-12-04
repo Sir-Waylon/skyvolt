@@ -102,3 +102,4 @@ How major and minor were decided, using the earlier table as precedent: the FIRS
 Commits made before this numbering was agreed carry other labels (a few say "v21.1"); the table above is the official numbering. The next update is 34.0 (major) or 33.2 (minor).
 
 - **33.2 (minor):** crash course gains 'What a real past test asked' for Circuit Lab and Meteorology (from a past invitational's answer keys), with interactive quick checks.
+- **33.3 (minor):** Voltaic +26 and Stratus +26 questions on the topics of a real past invitational. Number answers: a visible 'Answer in <unit>' hint under every number box; the checker accepts unit words (ohms, amps, hours), the exact typed display unit, fractions and ×10^ forms. chkall bad 0 (circuit 1565, meteorology 584).
