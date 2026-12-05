@@ -184,7 +184,32 @@ MT.append(_sheet('Meteorology 6: hurricanes, winter, wind, heat, floods','Storm-
  ('Drought and heat','Heat dome: strong high pressure. Heat index combines temperature and humidity. Drought rises with long dry spells.'),
  ('Floods','Flash flood: within 6 hours of heavy rain. Six inches of moving water can knock you down; 12 inches can float a car.'),
  ('Beaufort','Gale is Beaufort 8, 34–40 kt. Storm is 10, hurricane force is 12.')],H2)]))
+CL.append(_sheet('Circuit Lab 9: what a real past test asked (Monta Vista Invitational, Nov 2025)','Source: the answer key in your Drive folder. About 40 short items (2 pts) plus 9 free-response items (10–15 pts). Paraphrased.',[T([
+ ('Energy from a source','12 V battery on a 50 Ω resistor for 8 s: about 23 J (P = V²/R, then × t).'),
+ ('Balanced bridge','R1 = 100 Ω, R2 = 150 Ω, R3 = 200 Ω, meter 0 V: Rx = 300 Ω.'),
+ ('Multimeter in a divider','A free-response item asked for a meter reading from a series-parallel network (answer 144 mV): find node voltages with dividers, then subtract.'),
+ ('Diode in a network','Cathode at 8 V, anode at 0 V: no current. A variable resistor sets when the anode rises above the cathode (answers 100 Ω with the switch open, 150 Ω closed).'),
+ ('Safety','Home lighting fuse 15 A. Over about 75 mA: ventricular fibrillation. Tetany: muscles locked by low-frequency AC. Arc flash: low-impedance fault, high-current arc. Ground fault: conducting path to ground. High-voltage breakers use SF₆ gas.'),
+ ('History','Volta’s cell: hydrogen bubbles raised internal resistance. Ørsted: compass deflected by a current. Faraday: first to propose the electric field. Ohm: criticised because many Germans thought truth came from reasoning alone.'),
+ ('Semiconductors','n side: free electrons. Extra-electron dopant makes n-type. Blue LED: InGaN. Red LED drop: 1.7–2.2 V. Photodiode: light to current. Rectifier: AC to DC.'),
+ ('Relays and switches','SPDT gives two outputs from one input. A relay is an electromagnet switch.'),
+ ('Symbols','Questions showed DC source, battery, fuse, resistor, rheostat, potentiometer, diode, LED and capacitor symbols. Learn them from your notes.'),
+ ('Feedback','Negative feedback stabilises gain and reduces distortion (asked twice).'),
+ ('Magnetism and induction','Moving a magnet through a coil turns magnetic into electrical energy. A magnet falling through a metal tube is slowed by eddy currents. Meissner effect: superconductors expel fields.'),
+ ('Motors','Synchronous motor locks to the field. Induction motor runs slightly slower.'),
+ ('Skip for 2027','Capacitor charge, dielectrics, transformers, dipole torque, Hall effect and RC time constants appeared, but the 2027 rules leave them out.')],H2)]))
+MT.append(_sheet('Meteorology 7: what a real past test asked (Monta Vista Invitational, Nov 2025)','Source: the answer key in your Drive folder: 100 one-point items, then about 40 free-response items. That test was broader than severe storms, so the severe items below are the ones that carry over.',[T([
+ ('Severe items','Dry microburst: virga. Heat dome: high pressure. Supercell on radar produces tornadoes. Three hodograph questions. Wall cloud vs shelf cloud vs scud. CAPE: positive buoyancy, cumulus and cumulonimbus. Hail needs CAPE and a low freezing level. Santa Ana and Chinook winds.'),
+ ('Warnings','Blizzard warning (¼ mile, 45 mph). Hurricane watch (hurricane winds possible within 48 h).'),
+ ('Charts and data','Station models (13 kt wind, fog, thunderstorm with rain). Upper-air chart: 500 mb, trough, ridge, subtropical jet. Weather-balloon data: altitude, pressure, temperature, dew point, wind barbs. IDF curve. Radar images.'),
+ ('Skew-T (long answers)','Name: skew-T log-P (Herlofson, 1947). Warm nose near 900–800 mb over arctic air: snow melts, then refreezes as ice pellets. A thinner cold layer gives freezing rain. Close temperature and dew point lines mean saturated air.'),
+ ('METAR','VIS 1/2SM FG (not VFR; needs 3 SM and a 1,000 ft ceiling). VV003 (300 ft vertical visibility). A2980 (29.80 inHg). +RA BR BKN015 OVC030 12/11 (heavy rain, mist, clouds at 1,500 and 3,000 ft).'),
+ ('Calculations','Boil 0.5 kg of water at 20 °C: 4.2 J/g·°C × 80 °C plus 2260 J/g × 500 g, about 1300 kJ. Humidity from a saturation chart. Dew point from the chart. LCL from T − Td. Snow load from depth × 62.4 lb/ft³.'),
+ ('Instruments','Anemometer and vane, pyranometer, temperature sensor, snow depth sensor, snow pillow, instrument shelter, precipitation gauge, sling psychrometer, ceilometer, rawinsonde.'),
+ ('Fundamentals that appeared','Ozone in the stratosphere. Troposphere and mesosphere cool with height. Clouds reflect most sunlight. Coriolis changes direction. Perihelion in January. Doldrums. Winter jet moves south. Radial velocity is zero for perpendicular motion.'),
+ ('Fog and winds','Radiation fog: long nights, light breeze. Advection fog: warm moist air over a cold surface. Katabatic: downslope. Mountain breeze flows downslope at night.'),
+ ('Free-response skills','Three branches of meteorology: physical, dynamic, synoptic. Why clouds stay aloft: vapour is lighter than air. Virga comes from Latin for “rod”. Wet-bulb thermometer: wet cloth on the bulb.')],H2)]))
 INTRO='''<div class="wrap hc cc"><h1 class="noprint">Deep-dive sheets</h1>
 <div class="actions noprint"><button class="btn" id="pr" type="button">Print these sheets</button><a class="btn alt" href="/guides/crash-course/deep-dive.pdf">Download as PDF</a><a class="btn alt" href="/guides/crash-course/">Back to the crash course</a></div>
-<p class="noprint">Fourteen pages: eight for Circuit Lab, then six for Meteorology. Letter paper, with room on the left for a three-hole punch. Circuit Lab notes can be loose pages. Meteorology needs a three-ring binder with everything on the rings. Always check numbers against your own notes before relying on them.</p>
+<p class="noprint">Sixteen pages: nine for Circuit Lab, then seven for Meteorology. Letter paper, with room on the left for a three-hole punch. Circuit Lab notes can be loose pages. Meteorology needs a three-ring binder with everything on the rings. Always check numbers against your own notes before relying on them.</p>
 '''+''.join(CL)+''.join(MT)+'</div>'
