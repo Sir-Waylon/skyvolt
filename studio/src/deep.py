@@ -209,7 +209,88 @@ MT.append(_sheet('Meteorology 7: what a real past test asked (Monta Vista Invita
  ('Fundamentals that appeared','Ozone in the stratosphere. Troposphere and mesosphere cool with height. Clouds reflect most sunlight. Coriolis changes direction. Perihelion in January. Doldrums. Winter jet moves south. Radial velocity is zero for perpendicular motion.'),
  ('Fog and winds','Radiation fog: long nights, light breeze. Advection fog: warm moist air over a cold surface. Katabatic: downslope. Mountain breeze flows downslope at night.'),
  ('Free-response skills','Three branches of meteorology: physical, dynamic, synoptic. Why clouds stay aloft: vapour is lighter than air. Virga comes from Latin for “rod”. Wet-bulb thermometer: wet cloth on the bulb.')],H2)]))
+CL.append(_sheet('Circuit Lab 10: capacitors and RC circuits (advanced)','Invitational tests ran these topics even though the 2027 rules leave them out. Learn them if you have the room.',[T([
+ ('Definitions','C = Q/V (farads). Stored energy U = ½CV² = ½QV = Q²/2C. Parallel plate: C = κε₀A/d, ε₀ = 8.85×10⁻¹² F/m.'),
+ ('Combining','Parallel: C adds. Series: 1/C = 1/C₁ + 1/C₂. Series capacitors carry the same Q, and the smaller C gets the larger voltage.'),
+ ('Charging','V(t) = V_s(1 − e^(−t/RC)). Current I(t) = (V_s/R)e^(−t/RC). Time constant τ = RC. After τ: 63%. 2τ: 86%. 3τ: 95%. 5τ: 99%.'),
+ ('Discharging','V(t) = V₀e^(−t/RC). After τ: 37%. At 2τ the voltage is 1/e² = 13.5% of the start (a graph reading of 1.62 V from 12 V at 10 s gives τ = 5 s).'),
+ ('Instant rules','At t = 0 an uncharged capacitor is a short. After a long time every capacitor is an open circuit: no current through it, and its voltage is whatever the resistors around it set.'),
+ ('Charge sharing','Join a charged C₁ to an uncharged C₂ (positive to positive): charge conserved, V = Q/(C₁+C₂). Example: 30 µC on 2 µF to 3 µF: V = 6 V, Q₂ = 18 µC. Energy before 225 µJ, after 90 µJ, 135 µJ lost as heat and radiation.'),
+ ('Heat in charging','Charging through any resistor from a battery: the battery supplies QV, the capacitor stores ½QV, the resistor dissipates the other ½QV = ½CV².'),
+ ('Dielectric','C × κ. If the battery stays connected: V fixed, Q × κ. If isolated: Q fixed, V ÷ κ, E ÷ κ, energy ÷ κ.'),
+ ('Worked example','12 V, R₁ = 100 Ω, R₂ = 200 Ω in series, 3 µF across R₂. Steady state: V_C = 12×200/300 = 8 V, Q = 24 µC, U = 96 µJ. Open the battery: C discharges through R₂, τ = 200×3 µ = 0.6 ms; at 1.2 ms V = 8/e² = 1.08 V. Heat in R₂ = 96 µJ.'),
+ ('Check list','Units (µF to F), which resistor the capacitor discharges through, is the battery still connected, steady state or t = 0?')],H2)]))
+CL.append(_sheet('Circuit Lab 11: inductors, transformers, magnetism, fields (advanced)','Written on invitationals as “Division C-like” items. Recognise them and do the arithmetic cleanly.',[T([
+ ('Inductor','V = L·dI/dt. Energy U = ½LI². τ = L/R. I(t) = (V/R)(1 − e^(−t/τ)). At t = 0 an inductor with no current is an open circuit; after a long time it is a short.'),
+ ('Transformer (ideal)','V_s/V_p = N_s/N_p. I_pV_p = I_sV_s. Step-up transformers lower the current. AC only.'),
+ ('Faraday and Lenz','EMF = −N·ΔΦ/Δt, Φ = BA cos θ. The induced current opposes the change. A magnet falling in a metal tube is slowed by eddy currents.'),
+ ('Magnetic force','On a charge: F = qvB sin θ, perpendicular to v. On a wire: F = BIL sin θ. Right-hand rule for positive charge; reverse it for electrons.'),
+ ('Circular motion','r = mv/(qB). Period T = 2πm/(qB), independent of speed.'),
+ ('Velocity selector','Undeflected when qE = qvB, so v = E/B and E = vB. Example: 5 m/s in 2 T gives E = 10 N/C.'),
+ ('Hall effect','V_H = IB/(n·q·t), t = thickness along B. The sign of the voltage tells the carrier type: electrons gathering on the side they are pushed toward.'),
+ ('Dipole','p = q·d. Torque τ = pE sin θ. Potential energy U = −pE cos θ. Example: p = 0.15 C·m in 6400 N/C gives 960 N·m (maximum).'),
+ ('Fields','Point charge E = kq/r². Nonconducting sheet E = σ/2ε₀. Conductor surface E = σ/ε₀. Inside a conductor E = 0.'),
+ ('Joined spheres','Joined conductors reach the same potential, so Q is proportional to radius. Example: 15 C and 5 C on radii 2 cm and 6 cm: total 20 C, the large sphere ends with 15 C.'),
+ ('Potential of charges','V = kΣq/r. Potential is a scalar: add the terms, no directions.'),
+ ('Superconductors','Zero resistance and the Meissner effect (field expelled).')],H2)]))
+CL.append(_sheet('Circuit Lab 12: advanced network methods','For the 10–15 point free-response items. Always set a ground node first.',[T([
+ ('Node-voltage method','Set one node to 0 V. For each other node write: sum of currents leaving = 0, using (V_node − V_neighbour)/R. Solve the equations.'),
+ ('Superposition','Keep one source at a time (short the other voltage sources, open current sources). Add the results with signs.'),
+ ('Thevenin','V_th = open-circuit voltage at the load terminals. R_th = resistance seen with sources off. I_load = V_th/(R_th + R_L). Example: 12 V, 100 Ω, then 100 Ω to ground, load 50 Ω: V_th = 6 V, R_th = 50 Ω, I = 60 mA.'),
+ ('Max power transfer','The load gets the most power when R_L = R_th (or r internal). Efficiency is only 50% there.'),
+ ('Two-loop example','12 V with 100 Ω and 6 V with 300 Ω share a 200 Ω middle resistor. 300·I₁ + 200·I₂ = 12 and 200·I₁ + 500·I₂ = 6. I₁ = 43.6 mA, I₂ = −5.5 mA, middle = I₁ + I₂ = 38.2 mA. A negative current means the arrow was drawn the wrong way.'),
+ ('Diode threshold','Diode conducts when V_anode − V_cathode ≥ V_f (0.7 V silicon). Example: 12 V over R₁ = 100 Ω and variable R_x; cathode at 6 V. Need V_junction = 6.7 V, so R_x = 6.7×100/(12 − 6.7) = 126 Ω.'),
+ ('Open switch vs closed','Redraw the circuit twice, once for each switch state. A closed switch can put another resistor in parallel and shift the node voltage.'),
+ ('Meter reading','A voltmeter reads the difference of two node voltages. State which terminal is positive.'),
+ ('Internal resistance','V_terminal = EMF − I·r. EMF 12 V, r = 2 Ω, load 10 Ω: I = 1 A, V_terminal = 10 V.'),
+ ('Sanity checks','Power supplied equals power used. The sum of currents at each node is 0. A branch with a diode in reverse carries no current.')],H2)]))
+CL.append(_sheet('Circuit Lab 13: how to score on a hard test','Your son said the test felt close to Division C. Points come from method as much as final answers.',[T([
+ ('Triage','Do every 2-point item first (about 40 of them), then the free-response in order of how many points you can secure. Skip a 15-point item for 5 minutes, not forever.'),
+ ('Partial credit','Write the formula, the substituted numbers and the units. A 10-point item is usually 2–3 marks per step. A wrong final value with the right method still earns most of the points.'),
+ ('Splitting the team','One person does calculations while the other does recall and symbols. Swap the answer sheet once to check units and signs.'),
+ ('Multi-part items','Parts depend on each other. If (a) is wrong, still use your value in (b); many graders give follow-through credit.'),
+ ('Explanations','Write one clause per point: cause, mechanism, effect. For example “Eddy currents form in the tube walls (2), their field opposes the magnet’s motion (4), so it falls slowly (4)”.'),
+ ('Hard topics to prepare','Capacitor networks and RC graphs. Magnetic force and the Hall effect. Dielectrics. Multi-loop Kirchhoff. Diode threshold networks. Know the formula page first, then drill 5 problems of each.'),
+ ('Calculator habits','Use scientific notation entry (EE). Check mode. Keep three sig figs unless told otherwise.'),
+ ('Unknown picture questions','Name what you see (symbol, component), state its rule, apply it. Even a partial reading earns credit.'),
+ ('When stuck','Write the most relevant law (Ohm, KVL, Q = CV). Often the next step appears.'),
+ ('After the test','Write down every topic you missed. Those are your next two weeks of study.')],H2)]))
+MT.append(_sheet('Meteorology 8: speed, accuracy and easy-test strategy','Your son placed 14th because the test was easy and many teams scored high. When tests are easy, tiebreaks and accuracy decide places.',[T([
+ ('Pace','About 100 one-point items: aim for 40 seconds each, which leaves 25 minutes for free response. Flag, skip and return.'),
+ ('Split the work','One person owns the map, radar and sounding items, the other owns calculations and vocabulary. Trade at the halfway mark.'),
+ ('Tiebreak habits','Read the tiebreak items first and do them carefully: they are chosen to separate teams. Spell terms in full and give units on every answer.'),
+ ('Never leave blanks','A guess costs nothing on most scoring sheets. Fill every line.'),
+ ('Binder layout','Tab 1 formulas and conversions. Tab 2 station model and METAR decoders. Tab 3 skew-T, hodograph and radar reading steps. Tab 4 storm types with severe criteria. Tab 5 hurricanes, winter, wind. Tab 6 maps and past tests. Printed in a large font so you find answers fast.'),
+ ('Required map','A U.S. map with state names must be in the binder. Mark the Great Plains, Gulf Coast, Rockies, Great Lakes and the main jet stream routes.'),
+ ('Unit traps','mb equals hPa. kt versus mph (×1.15). °C versus K for CAPE. ft versus m for ceilings. Zulu time.'),
+ ('Wording traps','“Most likely” and “least likely”. “Best describes”. “Which is NOT”. Underline the key word before you read the options.'),
+ ('Review loop','After each practice test, write what you missed on a one-page “top 15 errors” sheet and add it to the front of the binder.'),
+ ('If the test is easy','Do the easy ones fast and check them twice. Careless errors on easy tests cost the most places.')],H2)]))
+MT.append(_sheet('Meteorology 9: advanced calculations with formulas and examples','Be ready for numbers. Each line: formula, example, answer.',[T([
+ ('Saturation vapour pressure','e_s = 6.112·exp(17.67T/(T+243.5)) hPa (T in °C). RH = e_s(Td)/e_s(T). T = 30, Td = 20: e_s = 42.4 and 23.4, RH = 55%.'),
+ ('Mixing ratio','w = 622·e/(p − e) g/kg. e = 15, p = 1000: w = 9.5 g/kg.'),
+ ('LCL and parcel','LCL ≈ 125·(T − Td) m. T = 30 °C, Td = 18 °C: 1500 m. Below the LCL cool 9.8 °C/km, above about 6 °C/km.'),
+ ('CAPE estimate','CAPE ≈ g·(ΔT/T_env)·depth. ΔT = 3 K, T_env = 260 K, depth 4000 m: 453 J/kg. The updraft speed w_max ≈ √(2·CAPE), so 453 J/kg gives about 30 m/s.'),
+ ('Wind components','u = −speed·sin(dir), v = −speed·cos(dir) with the direction the wind comes from. Shear = vector difference, not the speed difference.'),
+ ('Storm motion','Time = distance ÷ speed. 90 mi at 40 mph = 135 min. Radar speeds in kt: multiply by 1.15 for mph.'),
+ ('Vrot','(V_out + V_in)/2. 50 kt away and 30 kt toward gives 40 kt. About 40 kt or more is a strong rotation signature.'),
+ ('Beam height','h = r·sin θ + r²/(2×8495) km. r = 100 km, θ = 0.5°: 0.87 + 0.59 = 1.46 km. Far from the radar, low levels are not seen.'),
+ ('Geostrophic wind','V_g = (1/ρf)(Δp/Δn), f = 2Ω sin φ. 4 hPa over 100 km at 40°: f = 9.4×10⁻⁵, V_g = 35.6 m/s.'),
+ ('Rational flood','Q = C·i·A/3.6 (m³/s, i in mm/h, A in km²). C = 0.5, 40 mm/h, 12 km²: 67 m³/s.'),
+ ('Wind chill (°F, mph)','35.74 + 0.6215T − 35.75V⁰·¹⁶ + 0.4275T·V⁰·¹⁶. 20 °F with 25 mph wind: 2.6 °F.'),
+ ('Latent heat','Q = m·c·ΔT + m·L. Water: c = 4.2 J/g·°C, L = 2260 J/g (vapour), 334 J/g (melting).')],H2)]))
+MT.append(_sheet('Meteorology 10: reading skew-T, hodographs and radar step by step','Data interpretation is half the test. Follow the same steps every time.',[T([
+ ('Skew-T order','1) Surface T and Td. 2) Find the LCL where T meets Td when lifted. 3) Follow the moist adiabat to the LFC, then the EL. 4) Shade positive area (CAPE) and negative area (CIN). 5) Check freezing level and the warm nose. 6) Read the winds and compute shear.'),
+ ('Skew-T clues','Dry layer above moist: possible downbursts and big hail. Inversion: a cap. Steep lapse rate: instability. Moist all the way up: heavy rain, low hail risk.'),
+ ('Hodograph order','1) Trace the line from the surface to 6 km. 2) Long line means strong shear. 3) Clockwise curve in the low levels means helicity: supercell and tornado risk. 4) Straight line favours multicell. 5) Bunkers right mover sits to the right of the mean wind.'),
+ ('Reflectivity','Look for the hook, V-notch, BWER, bow echo, and the three-body scatter spike for large hail. Strong, compact cores at 60+ dBZ mean hail.'),
+ ('Velocity','Green toward, red away. Couplet = rotation. Inbound and outbound next to each other and strong = TVS. Measure the gate-to-gate difference.'),
+ ('Dual-pol','CC (correlation coefficient): drop to below 0.8 in a debris ball means tornado. ZDR: large positive for big raindrops, near 0 for tumbling hail. KDP: heavy rain.'),
+ ('Satellite','IR: colder (whiter) tops are higher. Overshooting tops show strong updrafts. Water vapour: dry slots and jet streams. Visible: cloud texture, only in daylight.'),
+ ('Maps','Surface map: find fronts by sharp temperature and dew point changes, wind shifts and pressure troughs. Dry line: a sharp dew point drop in the southern Plains. Warm sector: the storm zone.'),
+ ('Watches and warnings','Watch: prepare. Warning: act. Know the product name for each hazard and the lead time.'),
+ ('Common errors','Reading wind direction as where the wind goes. Using the wrong unit. Mixing up inflow and outflow on the velocity image. Forgetting that a displayed couplet could be rotation or straight-line wind: check the shape.')],H2)]))
 INTRO='''<div class="wrap hc cc"><h1 class="noprint">Deep-dive sheets</h1>
 <div class="actions noprint"><button class="btn" id="pr" type="button">Print these sheets</button><a class="btn alt" href="/guides/crash-course/deep-dive.pdf">Download as PDF</a><a class="btn alt" href="/guides/crash-course/">Back to the crash course</a></div>
-<p class="noprint">Sixteen pages: nine for Circuit Lab, then seven for Meteorology. Letter paper, with room on the left for a three-hole punch. Circuit Lab notes can be loose pages. Meteorology needs a three-ring binder with everything on the rings. Always check numbers against your own notes before relying on them.</p>
+<p class="noprint">Twenty-three pages: thirteen for Circuit Lab, then ten for Meteorology. Letter paper, with room on the left for a three-hole punch. Circuit Lab notes can be loose pages. Meteorology needs a three-ring binder with everything on the rings. Always check numbers against your own notes before relying on them.</p>
 '''+''.join(CL)+''.join(MT)+'</div>'
