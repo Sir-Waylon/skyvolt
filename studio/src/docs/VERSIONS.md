@@ -106,3 +106,7 @@ Commits made before this numbering was agreed carry other labels (a few say "v21
 - **34.0 (major):** Deep-dive printable sheets for Circuit Lab (8 pages) and Meteorology (6 pages) at /guides/crash-course/deep-dive/ with PDF.
 - **34.1 (minor):** deep dive gains one 'what a real past test asked' page per event (16 pages).
 - **35.0 (major):** Advanced tier after Mira Loma feedback (Circuit Lab near Division C; Meteorology test easy so accuracy decides): +65 Voltaic and +48 Stratus questions (src/mkadv.py), Capacitors and Magnetism topics un-labelled 'Hovercraft only' and renamed advanced, deep dive grows to 23 pages, combined Voltaxis page at /voltaxis/.
+
+## 36.0 — Binder notes and scio.ly guide (Dec 6)
+- New questions from the team's Severe Weather & Storms binder notes (59 Meteorology) and the scio.ly Circuit Lab guide (73 Circuit Lab). Self-grade bad 0 (circuit 1689, meteorology 665).
+- Deep dive grows from 23 to 29 sheets: Circuit Lab 14 (scio.ly checklist) and Meteorology 11–15 (binder notes tabs 1–10).

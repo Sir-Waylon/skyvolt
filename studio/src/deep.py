@@ -290,7 +290,99 @@ MT.append(_sheet('Meteorology 10: reading skew-T, hodographs and radar step by s
  ('Maps','Surface map: find fronts by sharp temperature and dew point changes, wind shifts and pressure troughs. Dry line: a sharp dew point drop in the southern Plains. Warm sector: the storm zone.'),
  ('Watches and warnings','Watch: prepare. Warning: act. Know the product name for each hazard and the lead time.'),
  ('Common errors','Reading wind direction as where the wind goes. Using the wrong unit. Mixing up inflow and outflow on the velocity image. Forgetting that a displayed couplet could be rotation or straight-line wind: check the shape.')],H2)]))
+CL.append(_sheet('Circuit Lab 14: scio.ly checklist for the 2027 test','Source: the scio.ly Circuit Lab guide. Tick every line before you walk in. Written topics first, then hands-on.',[T([
+ ('Internal resistance','A real battery is an ideal source EMF in series with r. Terminal V = EMF − I·r. Short-circuit current = EMF/r. Example: 9.0 V, r = 2 Ω, load 16 Ω: I = 9/18 = 0.50 A, V_terminal = 8.0 V.'),
+ ('Maximum power','Load gets the most power when R_load = r (matched). Then P = EMF²/(4r). Efficiency at that point is only 50%.'),
+ ('Body current','Danger comes from current, not volts. About 1 mA is felt, 10 mA you cannot let go, 100 mA is likely fatal across the chest. Dry skin ~100 kΩ, wet skin ~1 kΩ: I = V/R.'),
+ ('Efficiency chains','Multiply stage efficiencies: 90% × 80% = 72%. Energy lost becomes heat.'),
+ ('Energy and cost','kWh = kW × hours. Cost = kWh × rate. Battery run time = Wh ÷ W. USB charge time = Wh needed ÷ (V × A × efficiency).'),
+ ('Meters','Ammeter: in series, tiny resistance. Voltmeter: in parallel, huge resistance. A voltmeter multiplier resistor: R = V_full ÷ I_full − R_meter. Meter loading: a real meter reads low when it is across a high-resistance divider.'),
+ ('Breadboard','Side rails run along the length. Middle rows run in short strips of 5, split by the centre gap. Check the strip before you trust a connection.'),
+ ('Troubleshooting','Open: no current, full supply voltage across the break. Short: very high current, hot wires, near 0 V across the shorted part. Test one section at a time.'),
+ ('Colour code and wiring','Resistor bands: value digits, multiplier, tolerance. Mains: black/red hot, white neutral, green/bare ground. GFCI trips on a leak of about 5 mA. A 3-way switch pair controls one light from two places.'),
+ ('LED and diodes','LED forward drop about 1.8–3.3 V by colour. Series resistor R = (V_supply − V_LED) ÷ I. Silicon diode drop about 0.7 V. Zener holds a set voltage in reverse. Half-wave rectifier peak = V_peak − 0.7.'),
+ ('Logic builds','NAND is universal. Know AND, OR, NOT, NAND, NOR, XOR truth tables. Binary to decimal: place values 1, 2, 4, 8, 16, 32. Hex: A=10 … F=15.'),
+ ('Hands-on first moves','Read all tasks first. Zero the meter. Pick range high, then step down. Record units. Put your name on the answer sheet. Ask for new parts only if allowed.'),
+ ('Out of scope for 2027','Capacitance, magnetism, transformers, motors, Thevenin/Norton. Pages 10–12 cover them anyway because the invitational ran them.'),
+],H2)]))
+MT.append(_sheet('Meteorology 11: binder notes, units and quick rules','Source: the team binder notes, tabs 1 and 2. These are the rules the questions use.',[T([
+ ('UTC to Pacific','Pacific = UTC − 8 (winter), − 7 (summer). 18Z = 10 am winter.'),
+ ('Temperature','F = C × 1.8 + 32. 30 °C = 86 °F.'),
+ ('Wind speed','mph = knots × 1.15. 50 kt ≈ 58 mph.'),
+ ('Speed and arrival','speed = distance ÷ time; time left = distance left ÷ speed. 14 mi in 28 min = 30 mph. 45 mi at 30 mph = 1.5 h.'),
+ ('Pressure code','Put a decimal before the last digit. First digit 5 or more: add 9 in front. Otherwise add 10. 147 → 1014.7 mb. 983 → 998.3 mb. Normal sea level ≈ 1013 mb = 29.92 in.'),
+ ('Cloud base','LCL ≈ 125 × (T − Td in °C) metres. Gap of 8 °C → 1,000 m.'),
+ ('Lapse rates','Rising dry air cools ~10 °C/km. Rising cloudy air ~6 °C/km.'),
+ ('Lightning distance','seconds ÷ 5 = miles. 10 s = 2 mi.'),
+ ('Return period','Chance in any year = 1 ÷ years. 10-yr = 10%, 100-yr = 1%.'),
+ ('Rain total','rate × hours. 1.5 in/h × 2 h = 3 in.'),
+ ('Hurricane sides','Right = spin + forward speed. Left = spin − forward speed. 90 and 20 → 110 right, 70 left.'),
+ ('Severe thunderstorm','Hail ≥ 1 in, or wind ≥ 58 mph (50 kt), or a tornado.'),
+ ('Answer pattern C-E-R','Claim, Evidence (numbers with units), Reasoning (the science rule).'),
+ ('Storm recipe','Moisture, instability, lift, wind shear. All four.'),
+],H2)]))
+MT.append(_sheet('Meteorology 12: tools, satellite and radar products','Source: binder notes tab 2. Match the tool to the job.',[T([
+ ('ASOS','Airport station: T, Td, wind, pressure, visibility, cloud, rain. Hourly METAR.'),
+ ('Mesonet','Many close stations. Catches small features (outflow) airports miss.'),
+ ('Buoy','Sea temperature, waves, wind, pressure. Only direct data over open ocean.'),
+ ('Radiosonde','Balloon at 00Z and 12Z. Temperature, moisture, pressure and wind aloft. Makes the sounding.'),
+ ('Aircraft','Wind and temperature. Hurricane hunters fly into storms.'),
+ ('Visible satellite','Day only. Bright white = thick cloud. Bumpy tops and overshooting tops.'),
+ ('Infrared','Day and night. Colder = higher = stronger storm.'),
+ ('Water vapour','Moisture aloft. Bright = moist, dark = dry. Shows jets and dry slots.'),
+ ('Base reflectivity','dBZ: 20 light rain, 40 heavy rain, 55+ probably hail.'),
+ ('Composite reflectivity','Strongest echo in the whole column.'),
+ ('Base velocity','Green toward, red away. Red beside green = spin.'),
+ ('Storm relative motion','Storm movement removed so spin shows more clearly.'),
+ ('Correlation coefficient','Rain ≈ 1.0. Low CC in the spin = debris, so a tornado is on the ground.'),
+ ('Match the tool','Pressure at sea: buoy. Wind aloft: radiosonde. Cloud height at night: IR. Spin: Doppler velocity. Tiny local change: mesonet.'),
+],H2)]))
+MT.append(_sheet('Meteorology 13: station model, fronts, METAR, soundings','Source: binder notes tabs 3 to 5.',[T([
+ ('Station model','Upper left T, lower left Td, upper right pressure (3 digits), below that the 3-hour change, centre circle = cloud cover, left = weather symbol, barb points to where wind comes FROM.'),
+ ('Wind barb','Short flag 5 kt, long flag 10 kt, triangle 50 kt. Add them. Circle only = calm.'),
+ ('Fronts','Cold: blue triangles, narrow storm line. Warm: red half circles, wide steady rain. Stationary: alternating, days of rain. Occluded: purple, mature storm. Dryline: brown half circles, storms form here.'),
+ ('Front passes','Cold: wind to NW, temperature falls fast, pressure falls then rises, storms then clear. Warm: wind to S, temperature rises, pressure levels, steady rain then warm and humid.'),
+ ('L and H','Low: rising air, cloud, rain, counterclockwise. High: sinking air, clear, clockwise. Close isobars = strong wind.'),
+ ('METAR order','Station, day/time UTC, wind, visibility, weather, cloud, T/Td, pressure.'),
+ ('METAR example','KOKC 271953Z 21018G32KT 3SM +TSRA BKN025CB 27/23 A2971: Oklahoma City, day 27 at 19:53 UTC, wind from 210° at 18 kt gusting 32, 3 mi, heavy thunderstorm with rain, broken cumulonimbus at 2,500 ft, 27/23 °C, 29.71 in.'),
+ ('Sounding','Temperature line plus dew point line. Lines touching = cloud. Inversion = lid. Wind barbs changing with height = shear.'),
+ ('Stability','Air cools faster than 10 °C/km: absolutely unstable. 6 to 10: conditional. Slower than 6: stable. Lapse = (T bottom − T top) ÷ km.'),
+ ('States/Nationals','LCL, LFC, EL, CAPE, CIN. CAPE: < 1000 weak, 1000–2500 moderate, 2500–4000 strong, > 4000 extreme.'),
+ ('Hodograph','Long line = strong shear. Clockwise curve = supercell and tornado risk. Straight = splitting storms. Tiny curl = weak shear.'),
+ ('Air masses','m wet or c dry, T warm or P cold. Worst storms: mT (Gulf) meets cP or cT.'),
+ ('Setup check','Wet Gulf air + approaching jet + dryline + turning winds = supercells, large hail, tornadoes.'),
+],H2)]))
+MT.append(_sheet('Meteorology 14: thunderstorms, hail, wind, floods, tornadoes','Source: binder notes tabs 6 and 7.',[T([
+ ('Life cycle','Growing (updraft) → mature (up + down, strongest) → dying (downdraft).'),
+ ('Storm types','Single-cell ~1 h. Multicell: new cells beside old, includes squall lines. Supercell: rotating updraft, hours, biggest hail and tornadoes. MCC: huge round cluster, often at night.'),
+ ('Cloud clues','Anvil, overshooting top (very strong updraft), mammatus, shelf/roll cloud on the gust front, wall cloud (may rotate), funnel cloud (not touching).'),
+ ('Wind terms','Straight-line wind. Downburst: microburst < 2.5 mi, macroburst > 2.5 mi. Derecho: ≥ 240 mi, gusts ≥ 58 mph. Bow echo = straight-line wind.'),
+ ('Hail sizes','Pea ¼ in, penny ¾, quarter 1 (severe), golf ball 1.75, baseball 2.75, softball 4.'),
+ ('Winter types','Cold all the way: snow. Warm layer aloft + deep cold ground layer: sleet. Warm layer aloft + thin cold layer: freezing rain.'),
+ ('Floods','Flash flood: within ~6 h, deadliest. Urban, river, and debris flows. IDF: rate × hours. 0.9 in/h × 6 h = 5.4 in.'),
+ ('Tornado formation','Shear makes a rolling tube → updraft tips it upright (mesocyclone) → rear downdraft tightens it → wall cloud → tornado.'),
+ ('When and where','4–9 pm. Peak April–June, southern Plains. Dixie Alley second peak late fall/winter. Track mostly SW to NE.'),
+ ('EF scale','EF0 65–85, EF1 86–110, EF2 111–135, EF3 136–165, EF4 166–200, EF5 > 200 mph. EF after Feb 1, 2007; F before.'),
+ ('Radar clues','Hook echo, tight velocity couplet (TVS), debris ball with low CC. All three together.'),
+ ('Tornado speed','Path length ÷ time. 24 mi in 36 min = 40 mph.'),
+ ('Lightning','Ice and graupel collide. Top positive, middle negative. Go in, wait 30 min after the last thunder.'),
+],H2)]))
+MT.append(_sheet('Meteorology 15: hurricanes, winter, drought, heat, safety, history','Source: binder notes tabs 8 to 10.',[T([
+ ('Needs','Water ≥ 80 °F (26.5 °C), moist middle air, low shear, a disturbance, ≥ 5° from the equator.'),
+ ('Stages','Depression ≤ 38 mph. Storm 39–73. Hurricane ≥ 74. Major ≥ 111 (Cat 3+).'),
+ ('Saffir-Simpson','1: 74–95. 2: 96–110. 3: 111–129. 4: 130–156. 5: ≥ 157 mph. Wind only, not surge or rain.'),
+ ('Surge higher when','Stronger/bigger, slow, shallow gentle seafloor, funnel coast, high tide, right-front side.'),
+ ('Track and strength','Bermuda High steers west. Trough pulls north. Shear and dry air weaken. El Niño: fewer Atlantic hurricanes. La Niña: more.'),
+ ('Blizzard','Wind ≥ 35 mph + snow + visibility < ¼ mi, for 3 h or more. Not about snow amount.'),
+ ('Drought kinds','Meteorological: rain. Agricultural: soil. Hydrological: rivers and groundwater. Socioeconomic: human needs. Monitor D0 to D4.'),
+ ('Heat index','80–90 caution. 91–103 extreme caution. 103–124 danger. ≥ 125 extreme danger. 90 °F at 70% ≈ 105 °F.'),
+ ('Watch / warning','Watch: could happen. Warning: happening, act. Hurricane watch ~48 h, warning ~36 h.'),
+ ('Safety do/don’t','Tornado: lowest floor, no windows; not an overpass. Flood: turn around, 6 in knocks you down, 12 in floats a car. Heat: never leave anyone in a parked car.'),
+ ('Sources','weather.gov, Storm Prediction Center, National Hurricane Center, NOAA Weather Radio, phone alerts.'),
+ ('Historic storms','Galveston 1900 (surge). Andrew 1992 (codes). Katrina 2005 (levees). Sandy 2012 (size). Ida 2021 (inland rain). Ian 2022 (fast strengthening). Helene 2024 (mountain floods). Dust Bowl 1930s. Xenia 1974. April 2011. Flood 1993. Storm of the Century 1993.'),
+],H2)]))
+
 INTRO='''<div class="wrap hc cc"><h1 class="noprint">Deep-dive sheets</h1>
 <div class="actions noprint"><button class="btn" id="pr" type="button">Print these sheets</button><a class="btn alt" href="/guides/crash-course/deep-dive.pdf">Download as PDF</a><a class="btn alt" href="/guides/crash-course/">Back to the crash course</a></div>
-<p class="noprint">Twenty-three pages: thirteen for Circuit Lab, then ten for Meteorology. Letter paper, with room on the left for a three-hole punch. Circuit Lab notes can be loose pages. Meteorology needs a three-ring binder with everything on the rings. Always check numbers against your own notes before relying on them.</p>
+<p class="noprint">Twenty-nine pages: fourteen for Circuit Lab, then fifteen for Meteorology. Letter paper, with room on the left for a three-hole punch. Circuit Lab notes can be loose pages. Meteorology needs a three-ring binder with everything on the rings. Always check numbers against your own notes before relying on them.</p>
 '''+''.join(CL)+''.join(MT)+'</div>'
