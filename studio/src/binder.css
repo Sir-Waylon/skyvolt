@@ -1,0 +1,108 @@
+/* Voltaxis binder: print-first, follows the design rulebook.
+   Type: Major Third (1.25) from 11pt body. Spacing: 4/8px grid. Two families only. */
+:root{
+  --ink:#18202b;--ink2:#3f4a5a;--mute:#566174;
+  --canvas:#fff;--surface:#f3f5f4;--hair:#dde1e6;--hair2:#c9cfd6;
+  --accent:#0b6b45;--accent-soft:#e6f2ec;--accent-ink:#064a2f;
+  --warn:#8a5a00;--warn-soft:#fbf1dc;--bad:#9a3324;--bad-soft:#f9e8e4;--good:#1f6b4a;--good-soft:#e3f1e9;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --t0:11pt;--t1:13.75pt;--t2:17.2pt;--t3:21.5pt;--t4:26.9pt;--t5:33.6pt;--t6:42pt;
+  --head:"Bitter",Georgia,serif;--body:"Fira Sans","Helvetica Neue",Arial,sans-serif;
+}
+.m{--accent:#1b57b5;--accent-soft:#e8effb;--accent-ink:#12388a}
+@page{size:Letter;margin:0.75in 0.75in 0.85in 1in}
+@page :first{margin:0}
+@page full{margin:0}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 var(--t0)/1.5 var(--body);font-variant-numeric:lining-nums tabular-nums;hyphens:manual}
+h1,h2,h3,h4{font-family:var(--head);color:var(--ink);break-after:avoid;margin:0}
+h2{font-size:var(--t3);line-height:1.15;letter-spacing:-.02em;font-weight:700}
+h3{font-size:var(--t1);line-height:1.2;font-weight:600;margin:var(--s5) 0 var(--s2)}
+p{margin:0 0 var(--s3);max-width:65ch}
+a{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Cover */
+.cover{width:8.5in;height:11in;position:relative;padding:1in 1in 0.85in 1.15in;display:flex;flex-direction:column;break-after:page;background:var(--canvas);overflow:hidden}
+.cover .rule{width:96px;height:4px;background:var(--accent);margin:0 0 var(--s5)}
+.cover .kicker{font:600 9.5pt/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 var(--s4)}
+.cover h1{font-size:var(--t6);line-height:1.1;letter-spacing:-.03em;font-weight:800;max-width:11ch}
+.cover .sub{font-size:var(--t1);line-height:1.4;color:var(--ink2);margin:var(--s4) 0 0;max-width:34ch}
+.cover .trace{position:absolute;right:-.3in;top:3.2in;width:3.6in;height:3.6in;opacity:1}
+.cover .fields{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:var(--s5) var(--s6);max-width:6in}
+.cover .fields div{border-bottom:1px solid var(--hair2);padding-bottom:var(--s1);min-height:40px}
+.cover .fields span{display:block;font:600 8.5pt/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cover .foot{display:flex;justify-content:space-between;margin-top:var(--s6);font-size:9.5pt;color:var(--mute);max-width:6in}
+/* Spine */
+.spinepg{break-before:page;break-after:page;padding-top:var(--s5)}
+.spinepg .strips{display:flex;gap:var(--s6);align-items:flex-start;margin-top:var(--s5)}
+.spine{border:1px dashed var(--hair2);display:flex;align-items:center;justify-content:center;position:relative;background:var(--canvas)}
+.spine i{display:block;writing-mode:vertical-rl;transform:rotate(180deg);font:700 var(--t2)/1 var(--head);color:var(--accent-ink);white-space:nowrap}
+.spine.w1{width:1in;height:8in}.spine.w2{width:2.5in;height:8in}
+.spine em{position:absolute;bottom:var(--s3);font:600 8pt/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-style:normal}
+.spine .bar{position:absolute;top:0;left:0;right:0;height:var(--s3);background:var(--accent)}
+/* Contents */
+.toc{break-before:page;break-after:page}
+.toc h2{margin-bottom:var(--s2)}
+.toc ol{list-style:none;margin:var(--s3) 0 0;padding:0;max-width:6.4in}
+.toc li{display:flex;align-items:baseline;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--hair);break-inside:avoid}
+.toc .n{flex:none;width:32px;height:32px;border-radius:8px;background:var(--accent);color:#fff;font:700 11pt/32px var(--head);text-align:center}
+.toc .tt{flex:1}
+.toc .tt b{display:block;font:600 var(--t1)/1.25 var(--head)}
+.toc .tt small{display:block;color:var(--mute);font-size:9.5pt;line-height:1.4;max-width:52ch}
+.toc .pg{flex:none;font:600 11pt/1 var(--body);color:var(--ink2);text-align:right;min-width:32px}
+.toc .howto{margin-top:var(--s3);background:var(--surface);border-radius:8px;padding:var(--s4) var(--s5);max-width:6.4in;break-inside:avoid}
+.toc .howto h3{margin-top:0}
+/* Dividers */
+.divider{page:full;break-before:page;break-after:page;position:relative;width:8.5in;height:11in;padding:1in 1.1in 1in 1.15in;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.divider .tabmark{position:absolute;right:.2in;width:.5in;height:.86in;background:var(--accent);color:#fff;border-radius:8px 0 0 8px;display:flex;align-items:center;justify-content:center}
+.divider .tabmark i{writing-mode:vertical-rl;transform:rotate(180deg);font:700 9pt/1 var(--body);font-style:normal;letter-spacing:.04em;white-space:nowrap}
+.divider .num{font:800 96px/1 var(--head);color:var(--accent);letter-spacing:-.04em}
+.divider h2{font-size:var(--t5);line-height:1.1;letter-spacing:-.03em;margin:var(--s3) 0 var(--s4);max-width:14ch}
+.divider .lead{font-size:var(--t1);line-height:1.45;color:var(--ink2);max-width:36ch}
+.divider .inside{margin-top:var(--s6);border-top:1px solid var(--hair2);padding-top:var(--s4);max-width:5.4in}
+.divider .inside h3{font:600 8.5pt/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 var(--s2)}
+.divider .inside ul{margin:0;padding-left:var(--s5)}
+.divider .inside li{margin:0 0 var(--s1)}
+/* Content pages */
+.sheet,.page{break-before:page}
+.sheet>h2,.page>h2{padding-bottom:var(--s2);border-bottom:2px solid var(--accent);margin-bottom:var(--s3)}
+.sheet .tag{color:var(--ink2);font-size:10pt;line-height:1.45;margin:0 0 var(--s4);max-width:70ch}
+.tbl{margin:0 0 var(--s4)}
+table{width:100%;border-collapse:collapse;font-size:10pt;line-height:1.4}
+th{font:600 8.5pt/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:left;padding:var(--s2) var(--s3) var(--s2) 0;border-bottom:1px solid var(--hair2)}
+td{padding:var(--s2) var(--s3) var(--s2) 0;border-bottom:1px solid var(--hair);vertical-align:top;text-align:left}
+tr{break-inside:avoid}
+thead{display:table-header-group}
+td:first-child{font-weight:600;width:24%;color:var(--ink)}
+td.r,th.r{text-align:right}
+table.nofirst td:first-child{font-weight:400;width:auto}
+table.num td:first-child{width:auto}
+ul{margin:0 0 var(--s3);padding-left:var(--s5)}li{margin:0 0 var(--s1)}
+.bd{display:inline-block;font:600 8pt/1 var(--body);letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:99px;border:1px solid}
+.bd.on{background:var(--good-soft);color:var(--good);border-color:#b7d8c6}
+.bd.sn{background:var(--warn-soft);color:var(--warn);border-color:#e6cf9c}
+.bd.no{background:var(--bad-soft);color:var(--bad);border-color:#e6bfb7}
+.call{background:var(--accent-soft);border-radius:8px;padding:var(--s3) var(--s4);margin:0 0 var(--s4);break-inside:avoid;font-size:10pt}
+.call b:first-child{color:var(--accent-ink)}
+.call.warn{background:var(--warn-soft)}
+.call.warn b:first-child{color:var(--warn)}
+.fig{margin:0 0 var(--s4);break-inside:avoid}
+.fig svg{display:block;max-width:100%;height:auto}
+.fig figcaption{font-size:9pt;color:var(--mute);margin-top:var(--s1)}
+.wk{break-inside:avoid;margin:0 0 var(--s4);padding:0 0 var(--s3);border-bottom:1px solid var(--hair)}
+.wk h4{font:600 11pt/1.3 var(--body);margin:0 0 var(--s1)}
+.wk p{margin:0 0 var(--s1);font-size:10pt}
+.wk .ans{font-weight:600;color:var(--accent-ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+.notes{break-inside:avoid;margin-top:var(--s5)}
+.notes div{border-bottom:1px solid var(--hair2);height:32px}
+.src{font-size:9pt;color:var(--mute)}
+.keep{break-inside:avoid}
+@media screen{body{max-width:8.5in;margin:0 auto;padding:var(--s5)}.cover,.divider{border:1px solid var(--hair);margin-bottom:var(--s5)}.divider{padding:var(--s7)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.figrow{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);margin:0 0 var(--s4)}.figrow .fig{margin:0}.figrow svg{width:100%}
+table{font-size:9.5pt}
+
+table.num td,table.num th{text-align:right;padding-right:var(--s4)}

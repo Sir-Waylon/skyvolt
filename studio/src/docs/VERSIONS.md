@@ -110,3 +110,9 @@ Commits made before this numbering was agreed carry other labels (a few say "v21
 ## 36.0 — Binder notes and scio.ly guide (Dec 6)
 - New questions from the team's Severe Weather & Storms binder notes (59 Meteorology) and the scio.ly Circuit Lab guide (73 Circuit Lab). Self-grade bad 0 (circuit 1689, meteorology 665).
 - Deep dive grows from 23 to 29 sheets: Circuit Lab 14 (scio.ly checklist) and Meteorology 11–15 (binder notes tabs 1–10).
+
+## 37.0 — Printable binders (Dec 7)
+- New: Circuit Lab B binder (46 pages) and Meteorology B binder (58 pages) with cover, spine labels, contents with page numbers, 8 colour tab dividers each, notes page per tab, running header and page numbers. Hub at /guides/binders/.
+- Circuit Lab gained detailed pages: units and prefixes, colour code with drawings, 4 worked-example pages with computed numbers, meters, breadboard diagram, logic tables and NAND builds, AC basics, 14 practice problems, 2027 sample test digest.
+- Meteorology gained the 2027 Starter Pack digest (OCR of the scanned pack), and the team binder notes reproduced in full.
+- Design rulebook pass: no pure black, button transitions on transform only with exponential easing.
