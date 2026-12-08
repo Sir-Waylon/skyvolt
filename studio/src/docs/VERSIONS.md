@@ -116,3 +116,10 @@ Commits made before this numbering was agreed carry other labels (a few say "v21
 - Circuit Lab gained detailed pages: units and prefixes, colour code with drawings, 4 worked-example pages with computed numbers, meters, breadboard diagram, logic tables and NAND builds, AC basics, 14 practice problems, 2027 sample test digest.
 - Meteorology gained the 2027 Starter Pack digest (OCR of the scanned pack), and the team binder notes reproduced in full.
 - Design rulebook pass: no pure black, button transitions on transform only with exponential easing.
+
+## 38.0 — Binders: layout, new sources, five spine sizes (Dec 8)
+- Both binders restyled: no page numbers (find things by tab), Fletcher SciOly cover and spines with an original capybara drawing, five spine strips (0.5, 1, 1.5, 2, 3 in) with a binder-size guide, tab dividers that step to fit up to ten tabs, running tab name at the top of every page.
+- Two-column item/detail tables become lists. Tables stay where a quick lookup matters (prefixes, colour code, truth tables, scales).
+- Meteorology grows to ten tabs: windstorms (5 sheets), jet streaks and dryline, oceans and landfall, ten cloud genera, radar and warnings, scales, tornado guide, hurricane physics, winter storms, required historic events, safety, 32 practice questions, and a digest of a past Severe Storms test. Derecho entry checked against the SPC FAQ (400 mi by 60 mi today, 240 mi in the 1987 definition).
+- Circuit Lab grows: Chicago 2025 invitational digest, worked solutions, a key check (nine entries where our recalculation disagrees with the printed key), and a three-way switch lab playbook.
+- Personal mentions removed from the site and the docs.

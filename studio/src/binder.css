@@ -37,21 +37,18 @@ a{color:var(--accent-ink)}
 .spinepg{break-before:page;break-after:page;padding-top:var(--s5)}
 .spinepg .strips{display:flex;gap:var(--s6);align-items:flex-start;margin-top:var(--s5)}
 .spine{border:1px dashed var(--hair2);display:flex;align-items:center;justify-content:center;position:relative;background:var(--canvas)}
-.spine i{display:block;writing-mode:vertical-rl;transform:rotate(180deg);font:700 var(--t2)/1 var(--head);color:var(--accent-ink);white-space:nowrap}
-.spine.w1{width:1in;height:8in}.spine.w2{width:2.5in;height:8in}
 .spine em{position:absolute;bottom:var(--s3);font:600 8pt/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-style:normal}
 .spine .bar{position:absolute;top:0;left:0;right:0;height:var(--s3);background:var(--accent)}
 /* Contents */
 .toc{break-before:page;break-after:page}
 .toc h2{margin-bottom:var(--s2)}
 .toc ol{list-style:none;margin:var(--s3) 0 0;padding:0;max-width:6.4in}
-.toc li{display:flex;align-items:baseline;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--hair);break-inside:avoid}
+.toc li{display:flex;align-items:baseline;gap:var(--s3);padding:var(--s1) 0;border-bottom:1px solid var(--hair);break-inside:avoid}
 .toc .n{flex:none;width:32px;height:32px;border-radius:8px;background:var(--accent);color:#fff;font:700 11pt/32px var(--head);text-align:center}
 .toc .tt{flex:1}
 .toc .tt b{display:block;font:600 var(--t1)/1.25 var(--head)}
 .toc .tt small{display:block;color:var(--mute);font-size:9.5pt;line-height:1.4;max-width:52ch}
-.toc .pg{flex:none;font:600 11pt/1 var(--body);color:var(--ink2);text-align:right;min-width:32px}
-.toc .howto{margin-top:var(--s3);background:var(--surface);border-radius:8px;padding:var(--s4) var(--s5);max-width:6.4in;break-inside:avoid}
+.toc .howto{margin-top:var(--s2);background:var(--surface);border-radius:8px;padding:var(--s3) var(--s4);max-width:6.4in;break-inside:avoid}
 .toc .howto h3{margin-top:0}
 /* Dividers */
 .divider{page:full;break-before:page;break-after:page;position:relative;width:8.5in;height:11in;padding:1in 1.1in 1in 1.15in;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
@@ -106,3 +103,27 @@ ul{margin:0 0 var(--s3);padding-left:var(--s5)}li{margin:0 0 var(--s1)}
 table{font-size:9.5pt}
 
 table.num td,table.num th{text-align:right;padding-right:var(--s4)}
+
+/* v38: kv lists, five-size spines, capybara cover */
+.kv{list-style:none;margin:var(--s3) 0;padding:0}
+.kv li{padding:var(--s1) 0 var(--s1);border-bottom:1px solid var(--hair);break-inside:avoid;line-height:1.4}
+.kv li strong{color:var(--ink)}
+.cover .capy{position:absolute;left:1.15in;top:5.2in;width:4.4in;height:auto}
+.cover .corner{position:absolute;right:.8in;top:1in;width:1.3in;height:auto}
+.spinepg .strips{flex-wrap:nowrap;align-items:flex-start;gap:var(--s4)}
+.spine{flex-direction:column;justify-content:flex-start;padding-top:var(--s5);gap:var(--s3)}
+.spine svg{display:block;flex:none}
+.spine .txt{writing-mode:vertical-rl;display:flex;gap:var(--s3);align-items:center;font:700 12pt/1.1 var(--head);color:var(--accent-ink);white-space:nowrap}
+.spine .txt u{text-decoration:none;font-weight:600;color:var(--ink2);font-size:.7em}
+.spine.s05{width:.75in;height:7.6in}.spine.s05 .txt{font-size:12pt}.spine.s05 .txt u{display:none}
+.spine.s1{width:1.25in;height:7.6in}.spine.s1 .txt{font-size:17pt}.spine.s1 .txt u{display:none}
+.spine.s15{width:1.75in;height:7.6in}.spine.s15 .txt{font-size:20pt}
+.spine.s2{width:2.25in;height:7.6in}.spine.s2 .txt{font-size:25pt}
+.spine.s3{width:3.25in;height:7.6in}.spine.s3 .txt{font-size:34pt}
+.spine em{position:static;margin-top:auto;padding-bottom:var(--s3)}
+.cap{margin:var(--s4) 0}
+.cap{flex:1 1 0;min-width:0;font-size:10pt}.cap h3{margin-top:0}.cap p{margin:var(--s2) 0;color:var(--ink2)}
+.toc li{padding:3px 0}.toc .n{width:28px;height:28px;font-size:10pt;line-height:28px}.toc .tt small{font-size:9pt;line-height:1.3}.toc ol{margin-top:var(--s2)}
+.toc .howto li{display:list-item;padding:2px 0}.toc .howto ul{margin:0;padding-left:var(--s4)}
+.spine.s05 .txt u,.spine.s1 .txt u{display:inline}.spine.s05 .txt{font-size:11pt;gap:var(--s1)}.spine.s05 .txt u{font-size:.75em}
+.tight{font-size:10pt}.tight .kv li{padding:2px 0}.tight h3{margin-top:var(--s3)}.tighter{font-size:9.5pt}.tighter .kv li{padding:1px 0;line-height:1.3}.tighter .wk{margin-bottom:var(--s2)}

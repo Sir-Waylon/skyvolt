@@ -184,7 +184,7 @@ MT.append(_sheet('Meteorology 6: hurricanes, winter, wind, heat, floods','Storm-
  ('Drought and heat','Heat dome: strong high pressure. Heat index combines temperature and humidity. Drought rises with long dry spells.'),
  ('Floods','Flash flood: within 6 hours of heavy rain. Six inches of moving water can knock you down; 12 inches can float a car.'),
  ('Beaufort','Gale is Beaufort 8, 34–40 kt. Storm is 10, hurricane force is 12.')],H2)]))
-CL.append(_sheet('Circuit Lab 9: what a real past test asked (Monta Vista Invitational, Nov 2025)','Source: the answer key in your Drive folder. About 40 short items (2 pts) plus 9 free-response items (10–15 pts). Paraphrased.',[T([
+CL.append(_sheet('Circuit Lab 9: what a real past test asked (Monta Vista Invitational, Nov 2025)','Source: the invitational answer key. About 40 short items (2 pts) plus 9 free-response items (10–15 pts). Paraphrased.',[T([
  ('Energy from a source','12 V battery on a 50 Ω resistor for 8 s: about 23 J (P = V²/R, then × t).'),
  ('Balanced bridge','R1 = 100 Ω, R2 = 150 Ω, R3 = 200 Ω, meter 0 V: Rx = 300 Ω.'),
  ('Multimeter in a divider','A free-response item asked for a meter reading from a series-parallel network (answer 144 mV): find node voltages with dividers, then subtract.'),
@@ -198,7 +198,7 @@ CL.append(_sheet('Circuit Lab 9: what a real past test asked (Monta Vista Invita
  ('Magnetism and induction','Moving a magnet through a coil turns magnetic into electrical energy. A magnet falling through a metal tube is slowed by eddy currents. Meissner effect: superconductors expel fields.'),
  ('Motors','Synchronous motor locks to the field. Induction motor runs slightly slower.'),
  ('Skip for 2027','Capacitor charge, dielectrics, transformers, dipole torque, Hall effect and RC time constants appeared, but the 2027 rules leave them out.')],H2)]))
-MT.append(_sheet('Meteorology 7: what a real past test asked (Monta Vista Invitational, Nov 2025)','Source: the answer key in your Drive folder: 100 one-point items, then about 40 free-response items. That test was broader than severe storms, so the severe items below are the ones that carry over.',[T([
+MT.append(_sheet('Meteorology 7: what a real past test asked (Monta Vista Invitational, Nov 2025)','Source: the invitational answer key: 100 one-point items, then about 40 free-response items. That test was broader than severe storms, so the severe items below are the ones that carry over.',[T([
  ('Severe items','Dry microburst: virga. Heat dome: high pressure. Supercell on radar produces tornadoes. Three hodograph questions. Wall cloud vs shelf cloud vs scud. CAPE: positive buoyancy, cumulus and cumulonimbus. Hail needs CAPE and a low freezing level. Santa Ana and Chinook winds.'),
  ('Warnings','Blizzard warning (¼ mile, 45 mph). Hurricane watch (hurricane winds possible within 48 h).'),
  ('Charts and data','Station models (13 kt wind, fog, thunderstorm with rain). Upper-air chart: 500 mb, trough, ridge, subtropical jet. Weather-balloon data: altitude, pressure, temperature, dew point, wind barbs. IDF curve. Radar images.'),
@@ -244,7 +244,7 @@ CL.append(_sheet('Circuit Lab 12: advanced network methods','For the 10–15 poi
  ('Meter reading','A voltmeter reads the difference of two node voltages. State which terminal is positive.'),
  ('Internal resistance','V_terminal = EMF − I·r. EMF 12 V, r = 2 Ω, load 10 Ω: I = 1 A, V_terminal = 10 V.'),
  ('Sanity checks','Power supplied equals power used. The sum of currents at each node is 0. A branch with a diode in reverse carries no current.')],H2)]))
-CL.append(_sheet('Circuit Lab 13: how to score on a hard test','Your son said the test felt close to Division C. Points come from method as much as final answers.',[T([
+CL.append(_sheet('Circuit Lab 13: how to score on a hard test','Some invitational tests run close to Division C level. Points come from method as much as final answers.',[T([
  ('Triage','Do every 2-point item first (about 40 of them), then the free-response in order of how many points you can secure. Skip a 15-point item for 5 minutes, not forever.'),
  ('Partial credit','Write the formula, the substituted numbers and the units. A 10-point item is usually 2–3 marks per step. A wrong final value with the right method still earns most of the points.'),
  ('Splitting the team','One person does calculations while the other does recall and symbols. Swap the answer sheet once to check units and signs.'),
@@ -255,7 +255,7 @@ CL.append(_sheet('Circuit Lab 13: how to score on a hard test','Your son said th
  ('Unknown picture questions','Name what you see (symbol, component), state its rule, apply it. Even a partial reading earns credit.'),
  ('When stuck','Write the most relevant law (Ohm, KVL, Q = CV). Often the next step appears.'),
  ('After the test','Write down every topic you missed. Those are your next two weeks of study.')],H2)]))
-MT.append(_sheet('Meteorology 8: speed, accuracy and easy-test strategy','Your son placed 14th because the test was easy and many teams scored high. When tests are easy, tiebreaks and accuracy decide places.',[T([
+MT.append(_sheet('Meteorology 8: speed, accuracy and easy-test strategy','When a test is easy, many teams score high. Tiebreaks and accuracy decide places.',[T([
  ('Pace','About 100 one-point items: aim for 40 seconds each, which leaves 25 minutes for free response. Flag, skip and return.'),
  ('Split the work','One person owns the map, radar and sounding items, the other owns calculations and vocabulary. Trade at the halfway mark.'),
  ('Tiebreak habits','Read the tiebreak items first and do them carefully: they are chosen to separate teams. Spell terms in full and give units on every answer.'),
@@ -303,7 +303,7 @@ CL.append(_sheet('Circuit Lab 14: scio.ly checklist for the 2027 test','Source: 
  ('LED and diodes','LED forward drop about 1.8–3.3 V by colour. Series resistor R = (V_supply − V_LED) ÷ I. Silicon diode drop about 0.7 V. Zener holds a set voltage in reverse. Half-wave rectifier peak = V_peak − 0.7.'),
  ('Logic builds','NAND is universal. Know AND, OR, NOT, NAND, NOR, XOR truth tables. Binary to decimal: place values 1, 2, 4, 8, 16, 32. Hex: A=10 … F=15.'),
  ('Hands-on first moves','Read all tasks first. Zero the meter. Pick range high, then step down. Record units. Put your name on the answer sheet. Ask for new parts only if allowed.'),
- ('Out of scope for 2027','Capacitance, magnetism, transformers, motors, Thevenin/Norton. Pages 10–12 cover them anyway because the invitational ran them.'),
+ ('Out of scope for 2027','Capacitance, magnetism, transformers, motors, Thevenin/Norton. The advanced tab covers them anyway because invitationals ran them.'),
 ],H2)]))
 MT.append(_sheet('Meteorology 11: binder notes, units and quick rules','Source: the team binder notes, tabs 1 and 2. These are the rules the questions use.',[T([
  ('UTC to Pacific','Pacific = UTC − 8 (winter), − 7 (summer). 18Z = 10 am winter.'),
